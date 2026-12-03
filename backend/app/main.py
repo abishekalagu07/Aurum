@@ -189,3 +189,20 @@ def put_settings(body: dict, db: Session = Depends(get_db)):
             db.merge(models.Setting(key=k, value=str(float(body[k]))))
     db.commit()
     return get_settings(db)
+
+# ---------- built web app (production: one service serves API + UI) ----------
+import os
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+WEB_DIST = Path(os.getenv("WEB_DIST", Path(__file__).resolve().parents[2] / "web" / "dist"))
+
+if WEB_DIST.is_dir():
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        f = (WEB_DIST / path).resolve()
+        if path.startswith("api/"):
+            raise HTTPException(404)
+        if f.is_file() and f.is_relative_to(WEB_DIST.resolve()):
+            return FileResponse(f)
+        return FileResponse(WEB_DIST / "index.html")  # react-router handles the route
