@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// /api calls are forwarded to the FastAPI backend on port 8000
+// Relative base so the build works under any GitHub Pages path (e.g. /Aurum/)
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { '/api': 'http://localhost:8000' } },
+  base: './',
 })

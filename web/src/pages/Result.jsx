@@ -32,7 +32,7 @@ export default function Result() {
         </div>
         <div className="btns">
           <Link className="btn" to={`/new/${id}`}>Re-scan</Link>
-          <a className="btn p" href={api.reportUrl(id)}>Download PDF report</a>
+          <button className="btn p" onClick={() => api.printReport(id).catch((e) => setErr(e.message))}>Download PDF report</button>
           <button className="btn g" disabled title="Website 2 — future expansion">Send to Digital Gold →</button>
         </div>
       </div>
